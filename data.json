@@ -1,0 +1,96 @@
+{
+  "site_type": "directory",
+  "generated_at": "2026-12-11T06:11:36.640977+00:00",
+  "items": [
+    {
+      "title": "apache/airflow",
+      "slug": "apache-airflow",
+      "subtitle": null,
+      "url": "https://github.com/apache/airflow",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "kestra-io/kestra",
+      "slug": "kestra-io-kestra",
+      "subtitle": null,
+      "url": "https://github.com/kestra-io/kestra",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "temporalio/temporal",
+      "slug": "temporalio-temporal",
+      "subtitle": null,
+      "url": "https://github.com/temporalio/temporal",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "PrefectHQ/prefect",
+      "slug": "prefecthq-prefect",
+      "subtitle": null,
+      "url": "https://github.com/PrefectHQ/prefect",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "airbytehq/airbyte",
+      "slug": "airbytehq-airbyte",
+      "subtitle": null,
+      "url": "https://github.com/airbytehq/airbyte",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "dagster-io/dagster",
+      "slug": "dagster-io-dagster",
+      "subtitle": null,
+      "url": "https://github.com/dagster-io/dagster",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "mage-ai/mage-ai",
+      "slug": "mage-ai-mage-ai",
+      "subtitle": null,
+      "url": "https://github.com/mage-ai/mage-ai",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "flyteorg/flyte",
+      "slug": "flyteorg-flyte",
+      "subtitle": null,
+      "url": "https://github.com/flyteorg/flyte",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "dlt-hub/dlt",
+      "slug": "dlt-hub-dlt",
+      "subtitle": null,
+      "url": "https://github.com/dlt-hub/dlt",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "meltano/meltano",
+      "slug": "meltano-meltano",
+      "subtitle": null,
+      "url": "https://github.com/meltano/meltano",
+      "badge": null,
+      "score": null,
+      "tags": []
+    }
+  ]
+}
