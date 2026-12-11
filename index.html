@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchestrator Leaderboard</title>
+<meta name="description" content="Stars, forks, open issues and the latest release for ten open-source data orchestration and ELT projects. Refreshed daily from the GitHub API, with a one-line AI take on each.">
+
+<script>try{var s=localStorage.getItem("site-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
+
+<style>
+:root{--accent:#4f46e5;--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--bg:#ffffff;--surface:#f8fafc;--card:#ffffff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;}
+html[data-theme="dark"]{--bg:#0b0f17;--surface:#111723;--card:#141b29;--border:#232c3d;--text:#e6e9ef;--muted:#8f99ad;}
+@media (prefers-color-scheme: dark){html:not([data-theme]){--bg:#0b0f17;--surface:#111723;--card:#141b29;--border:#232c3d;--text:#e6e9ef;--muted:#8f99ad;}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+.preview-banner{background:#f59e0b;color:#111;text-align:center;font:600 12px/1.4 var(--font);padding:6px 10px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}.narrow{max-width:720px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;color:var(--text);letter-spacing:-.01em;font-size:17px}
+.brand img{height:26px;width:auto}.brand:hover{text-decoration:none}
+.nav .links{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14.5px}.nav .links a{color:var(--muted)}.nav .links a:hover{color:var(--text);text-decoration:none}
+.theme-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.page-head{padding:56px 0 28px}.eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.1;letter-spacing:-.025em;margin:0 0 12px;font-weight:780}
+.lede{color:var(--muted);font-size:19px;margin:0;max-width:680px}
+h2{font-size:26px;letter-spacing:-.015em;line-height:1.2;margin:0 0 12px}h3{font-size:18px;margin:0 0 6px}
+.muted{color:var(--muted)}.small{font-size:13.5px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border-radius:10px;padding:11px 18px;font-weight:650;font-size:15px;border:0;cursor:pointer}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+.prose{font-size:17.5px;line-height:1.75}.prose h2{font-size:24px;margin:36px 0 10px}.prose h3{font-size:19px;margin:28px 0 8px}
+.prose p{margin:0 0 18px}.prose ul,.prose ol{margin:0 0 18px;padding-left:24px}.prose li{margin:6px 0}
+.prose blockquote{margin:0 0 18px;padding:4px 18px;border-left:3px solid var(--accent);color:var(--muted)}
+.prose code{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:1px 5px;font-size:.9em}
+.prose img{border-radius:12px;margin:8px 0 18px}
+.posts{display:grid;gap:28px;padding-bottom:60px}
+.post-card{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start;color:inherit}.post-card:hover{text-decoration:none}.post-card:hover h2{color:var(--accent)}
+.post-card.noimg{grid-template-columns:1fr}.post-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.post-card h2{font-size:22px;margin:4px 0 8px;transition:color .15s}.post-card p{margin:0 0 10px;color:var(--muted)}
+@media (max-width:680px){.post-card{grid-template-columns:1fr}}
+.byline{color:var(--muted);font-size:14.5px;margin-top:14px}.hero-img{border-radius:16px;margin:0 0 34px;width:100%;aspect-ratio:2/1;object-fit:cover}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--border);margin:40px 0 70px;padding-top:22px;font-size:15px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+.search{flex:1 1 260px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:15px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+select.sort{padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;padding-bottom:70px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;color:inherit}
+a.card:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 30px rgba(15,23,42,.10)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.card h3{font-size:18px;line-height:1.3}
+.rank{font-weight:800;color:var(--accent);margin-right:6px}.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--border);white-space:nowrap}
+.score{font-weight:800;font-size:15px;color:var(--accent);white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:auto;padding-top:6px}
+.f .l{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.f .v{font-weight:650;font-size:14.5px}
+.empty{display:none;color:var(--muted);padding:30px 0 70px}
+.detail{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;padding:44px 0 70px}.detail img{border-radius:16px}
+@media (max-width:820px){.detail{grid-template-columns:1fr}}
+.hero{padding:84px 0 64px;text-align:center}.hero .lede{margin:0 auto}.hero h1{font-size:clamp(34px,5.4vw,60px);max-width:900px;margin:0 auto 16px}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}.hero img{margin:48px auto 0;border-radius:18px;box-shadow:0 20px 60px rgba(15,23,42,.18)}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:48px;padding:10px 0 50px}.stat .v{font-size:34px;font-weight:800;letter-spacing:-.02em}.stat .l{color:var(--muted);font-size:14px}
+.band{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 0}
+.section{padding:64px 0}.center{text-align:center}.center .lede{margin:0 auto 34px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.feature{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}.feature .icon{font-size:26px;margin-bottom:10px}.feature p{margin:0;color:var(--muted)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.quote{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+.quote p{margin:0 0 14px;font-size:17px}.quote .who{font-weight:650}.quote .role{color:var(--muted);font-size:14px}
+.faq details{border-bottom:1px solid var(--border);padding:16px 0}.faq summary{font-weight:650;cursor:pointer;font-size:17px}.faq p{color:var(--muted);margin:10px 0 0}
+.form-card{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid .full{grid-column:1/-1}
+@media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select.in,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+textarea{min-height:96px}.check{display:flex;gap:8px;align-items:center;font-weight:500}
+.cta-band{background:var(--accent);color:#fff;border-radius:22px;padding:48px 32px;text-align:center;margin:0 0 70px}.cta-band h2{color:#fff}.cta-band .btn{background:#fff;color:var(--accent)}
+.timeline{padding-bottom:70px}.release{display:grid;grid-template-columns:170px 1fr;gap:26px;padding:28px 0;border-top:1px solid var(--border)}
+@media (max-width:680px){.release{grid-template-columns:1fr;gap:8px}}
+.release .ver{font-weight:800;font-size:19px}.release .date{color:var(--muted);font-size:14px}.release h3{font-size:19px;margin-bottom:10px}
+.change{display:flex;gap:10px;align-items:baseline;margin:7px 0}.ctype{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:6px;min-width:74px;text-align:center}
+.ctype.added{background:#dcfce7;color:#166534}.ctype.fixed{background:#dbeafe;color:#1e40af}.ctype.changed{background:#fef3c7;color:#92400e}
+.ctype.removed{background:#fee2e2;color:#991b1b}.ctype.security{background:#ede9fe;color:#5b21b6}.ctype.other{background:var(--surface);color:var(--muted)}
+.mapwrap{display:grid;grid-template-columns:1fr 340px;gap:18px;padding-bottom:60px}#map{height:560px;border-radius:16px;border:1px solid var(--border);z-index:1}
+@media (max-width:860px){.mapwrap{grid-template-columns:1fr}#map{height:420px}}
+.plist{max-height:560px;overflow:auto;display:flex;flex-direction:column;gap:10px}.pitem{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer}
+.pitem:hover{border-color:var(--accent)}.pitem h3{font-size:15.5px;margin:0 0 3px}.pitem p{margin:0;font-size:13.5px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:6px}
+.chatwrap{max-width:820px;margin:0 auto;padding:0 22px 40px;display:flex;flex-direction:column;min-height:calc(100vh - 170px)}
+.chatwrap .page-head{padding:40px 0 18px}.chatlog{flex:1;display:flex;flex-direction:column;gap:14px;padding:6px 0 20px}
+.msg{max-width:88%;padding:12px 16px;border-radius:16px;border:1px solid var(--border);background:var(--card);font-size:15.5px;line-height:1.6;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--accent);border-color:var(--accent);color:#fff;white-space:pre-wrap}
+.msg.bot p{margin:0 0 10px}.msg.bot p:last-child{margin:0}.msg.bot ul,.msg.bot ol{margin:0 0 10px;padding-left:22px}
+.msg.bot pre{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;overflow:auto;font-size:13.5px}
+.msg.bot code{background:var(--surface);border-radius:5px;padding:1px 5px;font-size:.9em}.msg.bot pre code{background:none;padding:0}
+.msg.bot h3,.msg.bot h4{font-size:16px;margin:12px 0 6px}.msg .meta{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.msg.err{border-color:#fca5a5;background:#fef2f2;color:#991b1b}.thinking{color:var(--muted);font-style:italic}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.askbar{position:sticky;bottom:0;background:var(--bg);padding:12px 0 6px;display:flex;gap:10px;align-items:flex-end;border-top:1px solid var(--border)}
+.askbar textarea{flex:1;min-height:48px;max-height:180px;resize:vertical;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:15.5px}
+.site-foot{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--muted);font-size:14px}.site-foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Orchestrator Leaderboard</a>
+  <nav class="links">
+  <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch light or dark mode">&#9680;</button></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+  <div class="page-head"><div class="eyebrow">Open-source data orchestration and ELT, ranked by GitHub stars</div><h1>Orchestrator Leaderboard</h1><div class="lede">Stars, forks, open issues and the latest release for ten open-source data orchestration and ELT projects. Refreshed daily from the GitHub API, with a one-line AI take on each.</div></div>
+  <div class="toolbar">
+    <input class="search" id="q" type="search" placeholder="Search 10 tools…" aria-label="Search">
+    <select class="sort" id="sort" aria-label="Sort"><option value="stargazers-count">Stargazers Count</option><option value="forks-count">Forks Count</option><option value="open-issues-count">Open Issues Count</option></select>
+  </div>
+  
+  <div class="cards" id="cards">
+  
+    <a class="card" href="https://github.com/apache/airflow" data-text="apache/airflow  apache airflow is best known for programmatically authoring, scheduling, and monitoring workflows, suited for data engineers and workflow managers.  47,888 18,547 2,137 3.4.0 2026-11-06 13:08:22+00:00" data-sort-stargazers-count="47888" data-sort-forks-count="18547" data-sort-open-issues-count="2137">
+      
+      <div class="body">
+        <div class="top"><h3><span class="rank">#1</span>apache/airflow</h3></div>
+        
+        <div>Apache Airflow is best known for programmatically authoring, scheduling, and monitoring workflows, suited for data engineers and workflow managers.</div>
+        
+        <div class="fields"><div class="f"><div class="l">Stargazers Count</div><div class="v">47,888</div></div><div class="f"><div class="l">Forks Count</div><div class="v">18,547</div></div><div class="f"><div class="l">Open Issues Count</div><div class="v">2,137</div></div><div class="f"><div class="l">Tag Name</div><div class="v">3.4.0</div></div><div class="f"><div class="l">Published At</div><div class="v">2026-11-06 13:08:22+00:00</div></div></div>
+      </div>
+    </a>
+  
+    <a class="card" href="https://github.com/kestra-io/kestra" data-text="kestra-io/kestra  kestra is best known for orchestrating workflows across various domains, making it suitable for developers and organizations managing complex processes.  30,503 3,600 667 v2.1.0 2026-12-01 12:39:22+00:00" data-sort-stargazers-count="30503" data-sort-forks-count="3600" data-sort-open-issues-count="667">
+      
+      <div class="body">
+        <div class="top"><h3><span class="rank">#2</span>kestra-io/kestra</h3></div>
+        
+        <div>Kestra is best known for orchestrating workflows across various domains, making it suitable for developers and organizations managing complex processes.</div>
+        
+        <div class="fields"><div class="f"><div class="l">Stargazers Count</div><div class="v">30,503</div></div><div class="f"><div class="l">Forks Count</div><div class="v">3,600</div></div><div class="f"><div class="l">Open Issues Count</div><div class="v">667</div></div><div class="f"><div class="l">Tag Name</div><div class="v">v2.1.0</div></div><div class="f"><div class="l">Published At</div><div class="v">2026-12-01 12:39:22+00:00</div></div></div>
+      </div>
+    </a>
+  
+    <a class="card" href="https://github.com/temporalio/temporal" data-text="temporalio/temporal  temporal is best known for providing a service to manage workflows and is suited for developers building scalable applications.  25,006 2,206 1,075 v1.32.3 2026-12-07 22:36:35+00:00" data-sort-stargazers-count="25006" data-sort-forks-count="2206" data-sort-open-issues-count="1075">
+      
+      <div class="body">
+        <div class="top"><h3><span class="rank">#3</span>temporalio/temporal</h3></div>
+        
+        <div>Temporal is best known for providing a service to manage workflows and is suited for developers building scalable applications.</div>
+        
+        <div class="fields"><div class="f"><div class="l">Stargazers Count</div><div class="v">25,006</div></div><div class="f"><div class="l">Forks Count</div><div class="v">2,206</div></div><div class="f"><div class="l">Open Issues Count</div><div class="v">1,075</div></div><div class="f"><div class="l">Tag Name</div><div class="v">v1.32.3</div></div><div class="f"><div class="l">Published At</div><div class="v">2026-12-07 22:36:35+00:00</div></div></div>
+      </div>
+    </a>
+  
+    <a class="card" href="https://github.com/PrefectHQ/prefect" data-text="prefecthq/prefect  prefect is best known as a workflow orchestration framework for building resilient data pipelines in python, suitable for data engineers.  24,313 2,722 806 3.9.8 2026-12-10 21:46:37+00:00" data-sort-stargazers-count="24313" data-sort-forks-count="2722" data-sort-open-issues-count="806">
+      
+      <div class="body">
+        <div class="top"><h3><span class="rank">#4</span>PrefectHQ/prefect</h3></div>
+        
+        <div>Prefect is best known as a workflow orchestration framework for building resilient data pipelines in Python, suitable for data engineers.</div>
+        
+        <div class="fields"><div class="f"><div class="l">Stargazers Count</div><div class="v">24,313</div></div><div class="f"><div class="l">Forks Count</div><div class="v">2,722</div></div><div class="f"><div class="l">Open Issues Count</div><div class="v">806</div></div><div class="f"><div class="l">Tag Name</div><div class="v">3.9.8</div></div><div class="f"><div class="l">Published At</div><div class="v">2026-12-10 21:46:37+00:00</div></div></div>
+      </div>
+    </a>
+  
+    <a class="card" href="https://github.com/airbytehq/airbyte" data-text="airbytehq/airbyte  airbyte is best known for facilitating open-source data movement for elt pipelines, suitable for developers and data engineers.  22,509 5,527 2,896 v2.0.0 2025-10-15 21:21:41+00:00" data-sort-stargazers-count="22509" data-sort-forks-count="5527" data-sort-open-issues-count="2896">
+      
+      <div class="body">
+        <div class="top"><h3><span class="rank">#5</span>airbytehq/airbyte</h3></div>
+        
+        <div>Airbyte is best known for facilitating open-source data movement for ELT pipelines, suitable for developers and data engineers.</div>
+        
+        <div class="fields"><div class="f"><div class="l">Stargazers Count</div><div class="v">22,509</div></div><div class="f"><div class="l">Forks Count</div><div class="v">5,527</div></div><div class="f"><div class="l">Open Issues Count</div><div class="v">2,896</div></div><div class="f"><div class="l">Tag Name</div><div class="v">v2.0.0</div></div><div class="f"><div class="l">Published At</div><div class="v">2025-10-15 21:21:41+00:00</div></div></div>
+      </div>
+    </a>
+  
+    <a class="card" href="https://github.com/dagster-io/dagster" data-text="dagster-io/dagster  dagster is an orchestration platform designed for developing and managing data assets, best suited for data engineers and teams.  16,535 2,471 2,620 1.13.33 2026-12-10 17:41:41+00:00" data-sort-stargazers-count="16535" data-sort-forks-count="2471" data-sort-open-issues-count="2620">
+      
+      <div class="body">
+        <div class="top"><h3><span class="rank">#6</span>dagster-io/dagster</h3></div>
+        
+        <div>Dagster is an orchestration platform designed for developing and managing data assets, best suited for data engineers and teams.</div>
+        
+        <div class="fields"><div class="f"><div class="l">Stargazers Count</div><div class="v">16,535</div></div><div class="f"><div class="l">Forks Count</div><div class="v">2,471</div></div><div class="f"><div class="l">Open Issues Count</div><div class="v">2,620</div></div><div class="f"><div class="l">Tag Name</div><div class="v">1.13.33</div></div><div class="f"><div class="l">Published At</div><div class="v">2026-12-10 17:41:41+00:00</div></div></div>
+      </div>
+    </a>
+  
+    <a class="card" href="https://github.com/mage-ai/mage-ai" data-text="mage-ai/mage-ai  mage ai is best known for building, running, and managing data pipelines, suitable for data engineers and data scientists.  8,856 1,006 648 0.9.81 2026-11-18 09:10:48+00:00" data-sort-stargazers-count="8856" data-sort-forks-count="1006" data-sort-open-issues-count="648">
+      
+      <div class="body">
+        <div class="top"><h3><span class="rank">#7</span>mage-ai/mage-ai</h3></div>
+        
+        <div>Mage AI is best known for building, running, and managing data pipelines, suitable for data engineers and data scientists.</div>
+        
+        <div class="fields"><div class="f"><div class="l">Stargazers Count</div><div class="v">8,856</div></div><div class="f"><div class="l">Forks Count</div><div class="v">1,006</div></div><div class="f"><div class="l">Open Issues Count</div><div class="v">648</div></div><div class="f"><div class="l">Tag Name</div><div class="v">0.9.81</div></div><div class="f"><div class="l">Published At</div><div class="v">2026-11-18 09:10:48+00:00</div></div></div>
+      </div>
+    </a>
+  
+    <a class="card" href="https://github.com/flyteorg/flyte" data-text="flyteorg/flyte  flyte is best known for its type-safe orchestration of ml pipelines and agents, suitable for developers working with kubernetes and python.  7,815 926 164 v2.0.59 2026-12-08 21:08:00+00:00" data-sort-stargazers-count="7815" data-sort-forks-count="926" data-sort-open-issues-count="164">
+      
+      <div class="body">
+        <div class="top"><h3><span class="rank">#8</span>flyteorg/flyte</h3></div>
+        
+        <div>Flyte is best known for its type-safe orchestration of ML pipelines and agents, suitable for developers working with Kubernetes and Python.</div>
+        
+        <div class="fields"><div class="f"><div class="l">Stargazers Count</div><div class="v">7,815</div></div><div class="f"><div class="l">Forks Count</div><div class="v">926</div></div><div class="f"><div class="l">Open Issues Count</div><div class="v">164</div></div><div class="f"><div class="l">Tag Name</div><div class="v">v2.0.59</div></div><div class="f"><div class="l">Published At</div><div class="v">2026-12-08 21:08:00+00:00</div></div></div>
+      </div>
+    </a>
+  
+    <a class="card" href="https://github.com/dlt-hub/dlt" data-text="dlt-hub/dlt  dlt is an open-source python library known for simplifying data loading, suitable for developers working with data integration.  6,200 690 485 1.33.0 2026-12-02 23:00:18+00:00" data-sort-stargazers-count="6200" data-sort-forks-count="690" data-sort-open-issues-count="485">
+      
+      <div class="body">
+        <div class="top"><h3><span class="rank">#9</span>dlt-hub/dlt</h3></div>
+        
+        <div>dlt is an open-source Python library known for simplifying data loading, suitable for developers working with data integration.</div>
+        
+        <div class="fields"><div class="f"><div class="l">Stargazers Count</div><div class="v">6,200</div></div><div class="f"><div class="l">Forks Count</div><div class="v">690</div></div><div class="f"><div class="l">Open Issues Count</div><div class="v">485</div></div><div class="f"><div class="l">Tag Name</div><div class="v">1.33.0</div></div><div class="f"><div class="l">Published At</div><div class="v">2026-12-02 23:00:18+00:00</div></div></div>
+      </div>
+    </a>
+  
+    <a class="card" href="https://github.com/meltano/meltano" data-text="meltano/meltano  meltano is a code-first data integration engine best suited for teams looking to streamline api integrations for data and machine learning applications.  2,695 289 172 v4.4.1 2026-10-07 10:57:42+00:00" data-sort-stargazers-count="2695" data-sort-forks-count="289" data-sort-open-issues-count="172">
+      
+      <div class="body">
+        <div class="top"><h3><span class="rank">#10</span>meltano/meltano</h3></div>
+        
+        <div>Meltano is a code-first data integration engine best suited for teams looking to streamline API integrations for data and machine learning applications.</div>
+        
+        <div class="fields"><div class="f"><div class="l">Stargazers Count</div><div class="v">2,695</div></div><div class="f"><div class="l">Forks Count</div><div class="v">289</div></div><div class="f"><div class="l">Open Issues Count</div><div class="v">172</div></div><div class="f"><div class="l">Tag Name</div><div class="v">v4.4.1</div></div><div class="f"><div class="l">Published At</div><div class="v">2026-10-07 10:57:42+00:00</div></div></div>
+      </div>
+    </a>
+  
+  </div>
+  <p class="empty" id="empty">Nothing matches those filters.</p>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap"><div>Data from the GitHub API; takes written by an LLM. Updated daily.</div><div>Updated Dec 11, 2026</div></div></footer>
+
+
+<script>
+(function () {
+  var btn = document.getElementById("theme-btn");
+  if (btn) btn.addEventListener("click", function () {
+    var root = document.documentElement;
+    var cur = root.getAttribute("data-theme") ||
+      (true && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("site-theme", next); } catch (e) {}
+  });
+  var cards = document.getElementById("cards");
+  if (cards) {
+    var q = document.getElementById("q"), sort = document.getElementById("sort"), empty = document.getElementById("empty");
+    var active = {};
+    var apply = function () {
+      var term = (q.value || "").toLowerCase().trim(), shown = 0;
+      Array.prototype.forEach.call(cards.children, function (el) {
+        var ok = !term || (el.getAttribute("data-text") || "").indexOf(term) !== -1;
+        Object.keys(active).forEach(function (k) {
+          if (active[k] && ("|" + (el.getAttribute("data-" + k) || "") + "|").indexOf("|" + active[k] + "|") === -1) ok = false;
+        });
+        el.style.display = ok ? "" : "none"; if (ok) shown++;
+      });
+      empty.style.display = shown ? "none" : "block";
+    };
+    q.addEventListener("input", apply);
+    document.querySelectorAll("[data-filter]").forEach(function (bar) {
+      bar.addEventListener("click", function (ev) {
+        var b = ev.target.closest(".chip"); if (!b) return;
+        bar.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on");
+        active[bar.getAttribute("data-filter")] = b.getAttribute("data-value"); apply();
+      });
+    });
+    if (sort) sort.addEventListener("change", function () {
+      var k = sort.value, els = Array.prototype.slice.call(cards.children);
+      els.sort(function (a, b) {
+        var x = a.getAttribute("data-sort-" + k) || "", y = b.getAttribute("data-sort-" + k) || "";
+        var nx = parseFloat(x), ny = parseFloat(y);
+        if (!isNaN(nx) && !isNaN(ny)) return k.indexOf("asc") !== -1 ? nx - ny : ny - nx;
+        return x.localeCompare(y);
+      });
+      els.forEach(function (el) { cards.appendChild(el); });
+    });
+  }
+  var mapEl = document.getElementById("map");
+  if (mapEl && window.L) {
+    var pts = JSON.parse(document.getElementById("points").textContent);
+    var map = L.map(mapEl, {scrollWheelZoom: false});
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18, attribution: "&copy; OpenStreetMap contributors"}).addTo(map);
+    var accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+    var markers = pts.map(function (p) {
+      var m = L.circleMarker([p.lat, p.lon], {radius: 8, color: "#fff", weight: 2, fillColor: p.color || accent, fillOpacity: .95}).addTo(map);
+      var box = document.createElement("div");
+      var h = document.createElement("strong"); h.textContent = p.title; box.appendChild(h);
+      if (p.subtitle) { var s = document.createElement("div"); s.textContent = p.subtitle; box.appendChild(s); }
+      if (p.body) { var t = document.createElement("div"); t.style.marginTop = "4px"; t.textContent = p.body; box.appendChild(t); }
+      if (p.url) { var a = document.createElement("a"); a.href = p.url; a.textContent = "Details"; a.rel = "noopener"; box.appendChild(a); }
+      m.bindPopup(box); return m;
+    });
+    if (markers.length) map.fitBounds(L.featureGroup(markers).getBounds().pad(0.15)); else map.setView([20, 0], 2);
+    document.querySelectorAll(".pitem").forEach(function (el) {
+      el.addEventListener("click", function () { var m = markers[+el.getAttribute("data-i")]; map.setView(m.getLatLng(), 12); m.openPopup(); });
+    });
+  }
+})();
+</script>
+
+
+</body>
+</html>
