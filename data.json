@@ -1,10 +1,37 @@
 {
   "site_type": "directory",
-  "generated_at": "2026-12-11T06:11:36.640977+00:00",
+  "generated_at": "2026-12-11T06:49:39.786253+00:00",
   "items": [
     {
       "title": "apache/airflow",
       "slug": "apache-airflow",
+      "subtitle": null,
+      "url": "https://github.com/apache/airflow",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "apache/airflow",
+      "slug": "apache-airflow-2",
+      "subtitle": null,
+      "url": "https://github.com/apache/airflow",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "apache/airflow",
+      "slug": "apache-airflow-3",
+      "subtitle": null,
+      "url": "https://github.com/apache/airflow",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "apache/airflow",
+      "slug": "apache-airflow-4",
       "subtitle": null,
       "url": "https://github.com/apache/airflow",
       "badge": null,
@@ -21,8 +48,62 @@
       "tags": []
     },
     {
+      "title": "kestra-io/kestra",
+      "slug": "kestra-io-kestra-2",
+      "subtitle": null,
+      "url": "https://github.com/kestra-io/kestra",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "kestra-io/kestra",
+      "slug": "kestra-io-kestra-3",
+      "subtitle": null,
+      "url": "https://github.com/kestra-io/kestra",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "kestra-io/kestra",
+      "slug": "kestra-io-kestra-4",
+      "subtitle": null,
+      "url": "https://github.com/kestra-io/kestra",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "temporalio/temporal",
+      "slug": "temporalio-temporal-3",
+      "subtitle": null,
+      "url": "https://github.com/temporalio/temporal",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "temporalio/temporal",
+      "slug": "temporalio-temporal-4",
+      "subtitle": null,
+      "url": "https://github.com/temporalio/temporal",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
       "title": "temporalio/temporal",
       "slug": "temporalio-temporal",
+      "subtitle": null,
+      "url": "https://github.com/temporalio/temporal",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "temporalio/temporal",
+      "slug": "temporalio-temporal-2",
       "subtitle": null,
       "url": "https://github.com/temporalio/temporal",
       "badge": null,
@@ -39,6 +120,51 @@
       "tags": []
     },
     {
+      "title": "PrefectHQ/prefect",
+      "slug": "prefecthq-prefect-2",
+      "subtitle": null,
+      "url": "https://github.com/PrefectHQ/prefect",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "PrefectHQ/prefect",
+      "slug": "prefecthq-prefect-3",
+      "subtitle": null,
+      "url": "https://github.com/PrefectHQ/prefect",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "PrefectHQ/prefect",
+      "slug": "prefecthq-prefect-4",
+      "subtitle": null,
+      "url": "https://github.com/PrefectHQ/prefect",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "airbytehq/airbyte",
+      "slug": "airbytehq-airbyte-3",
+      "subtitle": null,
+      "url": "https://github.com/airbytehq/airbyte",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "airbytehq/airbyte",
+      "slug": "airbytehq-airbyte-4",
+      "subtitle": null,
+      "url": "https://github.com/airbytehq/airbyte",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
       "title": "airbytehq/airbyte",
       "slug": "airbytehq-airbyte",
       "subtitle": null,
@@ -48,8 +174,44 @@
       "tags": []
     },
     {
+      "title": "airbytehq/airbyte",
+      "slug": "airbytehq-airbyte-2",
+      "subtitle": null,
+      "url": "https://github.com/airbytehq/airbyte",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "dagster-io/dagster",
+      "slug": "dagster-io-dagster-3",
+      "subtitle": null,
+      "url": "https://github.com/dagster-io/dagster",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "dagster-io/dagster",
+      "slug": "dagster-io-dagster-4",
+      "subtitle": null,
+      "url": "https://github.com/dagster-io/dagster",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
       "title": "dagster-io/dagster",
       "slug": "dagster-io-dagster",
+      "subtitle": null,
+      "url": "https://github.com/dagster-io/dagster",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "dagster-io/dagster",
+      "slug": "dagster-io-dagster-2",
       "subtitle": null,
       "url": "https://github.com/dagster-io/dagster",
       "badge": null,
@@ -66,8 +228,62 @@
       "tags": []
     },
     {
+      "title": "mage-ai/mage-ai",
+      "slug": "mage-ai-mage-ai-2",
+      "subtitle": null,
+      "url": "https://github.com/mage-ai/mage-ai",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "mage-ai/mage-ai",
+      "slug": "mage-ai-mage-ai-3",
+      "subtitle": null,
+      "url": "https://github.com/mage-ai/mage-ai",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "mage-ai/mage-ai",
+      "slug": "mage-ai-mage-ai-4",
+      "subtitle": null,
+      "url": "https://github.com/mage-ai/mage-ai",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
       "title": "flyteorg/flyte",
       "slug": "flyteorg-flyte",
+      "subtitle": null,
+      "url": "https://github.com/flyteorg/flyte",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "flyteorg/flyte",
+      "slug": "flyteorg-flyte-2",
+      "subtitle": null,
+      "url": "https://github.com/flyteorg/flyte",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "flyteorg/flyte",
+      "slug": "flyteorg-flyte-3",
+      "subtitle": null,
+      "url": "https://github.com/flyteorg/flyte",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "flyteorg/flyte",
+      "slug": "flyteorg-flyte-4",
       "subtitle": null,
       "url": "https://github.com/flyteorg/flyte",
       "badge": null,
@@ -84,8 +300,62 @@
       "tags": []
     },
     {
+      "title": "dlt-hub/dlt",
+      "slug": "dlt-hub-dlt-2",
+      "subtitle": null,
+      "url": "https://github.com/dlt-hub/dlt",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "dlt-hub/dlt",
+      "slug": "dlt-hub-dlt-3",
+      "subtitle": null,
+      "url": "https://github.com/dlt-hub/dlt",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "dlt-hub/dlt",
+      "slug": "dlt-hub-dlt-4",
+      "subtitle": null,
+      "url": "https://github.com/dlt-hub/dlt",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
       "title": "meltano/meltano",
       "slug": "meltano-meltano",
+      "subtitle": null,
+      "url": "https://github.com/meltano/meltano",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "meltano/meltano",
+      "slug": "meltano-meltano-2",
+      "subtitle": null,
+      "url": "https://github.com/meltano/meltano",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "meltano/meltano",
+      "slug": "meltano-meltano-3",
+      "subtitle": null,
+      "url": "https://github.com/meltano/meltano",
+      "badge": null,
+      "score": null,
+      "tags": []
+    },
+    {
+      "title": "meltano/meltano",
+      "slug": "meltano-meltano-4",
       "subtitle": null,
       "url": "https://github.com/meltano/meltano",
       "badge": null,
